@@ -172,11 +172,7 @@ O projeto utiliza multiprocessing para otimizar o processamento de grandes volum
 
 Para garantir a execução consistente e eficiente do processamento de dados e criação do modelo, é altamente recomendável:
 
-1. **Criar as pastas necessárias**:
-    - **dbqueimadas_CSV**: Insira os arquivos CSV com os dados brutos.
-    - **CSV_criados**: Essa pasta será usada para armazenar os arquivos gerados durante o processamento.
-
-2. **Utilizar Docker ou Podman**:
+1. **Utilizar Docker ou Podman**:
     - Essas ferramentas garantem que o ambiente seja configurado corretamente, independentemente do sistema operacional.
     - O Dockerfile incluído no projeto configura o ambiente e executa o script de entrada `entrypoint.sh`, que verifica os arquivos necessários e oferece opções para rodar o Streamlit ou o processamento de dados.
 
@@ -204,3 +200,31 @@ Com o ambiente virtual ativado, instale todas as dependências de uma vez:
 ```bash
 pip install scikit-learn pandas numpy matplotlib seaborn joblib streamlit folium streamlit-folium
 ```
+
+---
+
+### Importante: Pré-requisito para Rodar o Streamlit
+
+Antes de iniciar a aplicação Streamlit, é necessário garantir que o modelo treinado e os arquivos de dados processados estejam disponíveis. Caso contrário, a aplicação não poderá ser executada.
+
+Para criar o modelo e processar os dados utilizando Docker:
+
+1. Certifique-se de que o Docker está instalado e configurado corretamente em sua máquina.
+
+2. Construa a imagem Docker do projeto utilizando o `Dockerfile` incluído:
+    ```bash
+    docker build -t meu-streamlit:1.0 .
+    ```
+
+3. Execute o container criado a partir da imagem:
+    ```bash
+    docker run -p 8501:8501 meu-streamlit:1.0
+    ```
+
+    Isso irá:
+    - Processar os dados na pasta `dbqueimadas_CSV`.
+    - Gerar o arquivo do modelo treinado `modelo_RF.jkl`.
+    - Salvar os dados processados na pasta `CSV_criados`.
+    - Iniciar automaticamente a aplicação Streamlit após a criação do modelo.
+
+4. Após o container estar em execução, acesse a aplicação Streamlit no navegador em: [http://localhost:8501](http://localhost:8501).
