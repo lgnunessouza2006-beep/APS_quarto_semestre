@@ -1,0 +1,2 @@
+CSV_criados/*.csv filter=lfs diff=lfs merge=lfs -text
+dbqueimadas_CSV/*.csv filter=lfs diff=lfs merge=lfs -text

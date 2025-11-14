@@ -4,11 +4,9 @@ __pycache__/
 *$py.class
 
 # Project
-dbqueimadas_CSV/
 modelo_RF.jkl
 validacao_com_medias.png
 /.github
-CSV_criados
 
 # C extensions
 *.so

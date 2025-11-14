@@ -57,16 +57,18 @@ class Modelo_RF(Tratando_Dados):
         # Criar CSV com códigos dos municípios
         dados_municipio = dict()
 
-        municipios = df_final['Municipio']
+        df_municipios = df_final['Municipio']
 
-        for cod in municipios.unique():
+        for cod in df_municipios.unique():
             if cod == 1708254:
                 dados_municipio[cod] = 'FORTALEZA DO TABOCÃO'
                 continue
-            nome_municipio = municipios.get(cod, 'Desconhecido')
-            dados_municipio[cod] = nome_municipio
+            for municipio in self._lista_municipios:
+                if municipio['id'] == cod:
+                    dados_municipio[cod] = municipio['nome']
+                    break
 
-        df = pd.DataFrame(list(dados_municipio.items()), columns=['Chave', 'Valor'])
+        df = pd.DataFrame(list(dados_municipio.items()), columns=['codigo', 'municipio'])
 
         df.to_csv(path+'/CSV_criados/codigos_municipio.csv', index=False)
 

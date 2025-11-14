@@ -39,9 +39,6 @@ Este projeto é ideal para cenários onde a qualidade dos rótulos é crítica e
     ```bash
     python -m pip install --upgrade pip
     ```
--   **Estrutura de Pastas Necessária**:
-    -   Crie uma pasta chamada **dbqueimadas_CSV** na raiz do projeto e insira os arquivos CSV com os dados de treinamento.
-    -   Crie uma pasta chamada **CSV_criados** na raiz do projeto. Essa pasta será usada para armazenar os arquivos gerados durante o processamento.
 
 ### 💻 macOS e Linux
 
@@ -182,9 +179,6 @@ Para garantir a execução consistente e eficiente do processamento de dados e c
 2. **Utilizar Docker ou Podman**:
     - Essas ferramentas garantem que o ambiente seja configurado corretamente, independentemente do sistema operacional.
     - O Dockerfile incluído no projeto configura o ambiente e executa o script de entrada `entrypoint.sh`, que verifica os arquivos necessários e oferece opções para rodar o Streamlit ou o processamento de dados.
-```
-
-A utilização de ferramentas de conteinerização garante que o processamento de dados e a criação do modelo sejam realizados de forma eficiente e consistente, independentemente do sistema operacional.
 
 ---
 
